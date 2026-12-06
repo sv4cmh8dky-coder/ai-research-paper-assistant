@@ -1,123 +1,151 @@
 # AI Research Paper Assistant
 
-A lightweight Python application designed to answer natural-language questions about research papers and other documents using Retrieval-Augmented Generation (RAG).
+A lightweight Python application that allows users to upload research papers and other documents, ask natural-language questions, and receive concise, context-aware answers based on the document content.
 
-The application combines document processing, semantic search and large language models to generate concise, context-aware answers through a simple browser-based interface.
+The application uses Retrieval-Augmented Generation (RAG) to retrieve relevant document excerpts and generate grounded answers.
 
 ## Features
 
 - PDF, DOCX and TXT document support
 - Automatic text extraction and document chunking
-- Semantic search using OpenAI embeddings
+- Text extraction from Word tables
+- AI-powered embeddings and semantic search
 - Cosine similarity-based retrieval
-- Context-grounded question answering
-- Concise, direct responses
-- Missing-information handling
-- Simple Streamlit interface
-- Local execution without a separate vector database
-- API key input through the application interface
+- Concise, document-based answers
+- Numerical comparisons and basic reasoning
+- Explicit handling of missing information
+- Response-time measurement
+- Simple, browser-based Streamlit interface
+- Local application execution with cloud-based AI inference
 
-## Application Preview
+## Technology Stack
 
-<img width="2032" height="1091" alt="Screenshot 2026-12-06 at 15 12 26" src="https://github.com/user-attachments/assets/929a86e6-7060-45dd-b94c-e3886cfc936d" />
+- Python 3.12
+- Streamlit
+- NumPy
+- PyMuPDF
+- python-docx
+- Google Gemini API
+- OpenAI API (separate implementation)
+- Retrieval-Augmented Generation (RAG)
 
+## How It Works
 
-## System Architecture
+1. The user uploads a PDF, DOCX or TXT document.
+2. The application extracts and divides the text into overlapping chunks.
+3. Document chunks are converted into vector embeddings.
+4. The user's question is embedded and compared with the document vectors using cosine similarity.
+5. The most relevant excerpts are retrieved.
+6. The AI model generates a concise answer using the retrieved content.
+7. If the requested information is unavailable, the application explicitly reports that it is not present in the document.
 
-```text
-Document Upload
-      |
-      v
-Text Extraction
-      |
-      v
-Document Chunking
-      |
-      v
-OpenAI Embeddings
-      |
-      v
-In-Memory Vector Storage
-      |
-      v
-User Question
-      |
-      v
-Semantic Similarity Search
-      |
-      v
-Relevant Document Chunks
-      |
-      v
-OpenAI Language Model
-      |
-      v
-Concise Answer
-```
+## Live Testing Results
 
-## Technologies Used
+The Gemini implementation was tested locally on an Intel-based Mac running macOS Big Sur, using Python 3.12 and Firefox.
 
-| Technology | Purpose |
+Testing was performed using Gemini 3.5 Flash-Lite and three sample research documents containing fictional data.
+
+### Functional Testing
+
+| Feature | Result |
 |---|---|
-| Python | Core application logic |
-| Streamlit | Browser-based user interface |
-| OpenAI API | Embeddings and answer generation |
-| NumPy | Vector similarity calculations |
-| PyMuPDF | PDF text extraction |
-| python-docx | Word document processing |
-| unittest | Automated testing |
+| TXT document processing | Passed |
+| PDF document processing | Passed |
+| DOCX document processing | Passed |
+| Word table extraction | Passed |
+| Semantic retrieval | Passed |
+| Factual question answering | Passed |
+| Numerical reasoning | Passed |
+| Missing-information handling | Passed |
 
-## Example Use Case
+### Performance Testing
 
-A researcher uploads an academic paper and asks questions about its methodology, experimental results or conclusions.
+| Format | Requests | Average | Fastest | Slowest |
+|---|---:|---:|---:|---:|
+| TXT | 8 | 2.23 s | 0.88 s | 5.09 s |
+| PDF | 3 | 1.08 s | 0.92 s | 1.21 s |
+| DOCX | 3 | 1.73 s | 0.96 s | 3.24 s |
+| **Overall** | **14** | **1.88 s** | **0.88 s** | **5.09 s** |
 
-The application retrieves relevant document sections and uses them as context for generating an answer.
+### Performance Highlights
 
-### Illustrative Questions and Expected Answers
+- 11 out of 11 unique test questions answered correctly
+- 14 timed requests, including repeated questions
+- Average response time: 1.88 seconds
+- Fastest response: 0.88 seconds
+- 13 out of 14 requests completed in under five seconds (92.9%)
+- Successful missing-information detection across all three document formats
 
-| Question | Expected Answer |
-|---|---|
-| How many students participated in the study? | 120 university students. |
-| How long was the intervention? | Six weeks. |
-| Which group achieved the highest score? | The spaced repetition group, with 84%. |
-| Who was the principal investigator? | The information is not present in the document. |
+All live tests were conducted using free Gemini API access without incurring API charges.
 
-These examples are based on a synthetic research document and represent expected responses rather than verified live API outputs.
+## Example Questions and Actual Responses
 
-## Design Principles
+### TXT Document
 
-- Lightweight and modular architecture
-- Minimal external infrastructure
-- Separation of user interface and retrieval logic
-- Document-grounded answer generation
-- Secure handling of API credentials
-- Maintainable and extensible Python implementation
+**Question:** How many students participated in the study?
 
-## Development and Testing Status
+**Answer:** A total of 120 university students participated in the study.
 
-- Python application implemented
-- Local environment configured successfully
-- Browser interface verified on macOS
-- Document processing and retrieval logic implemented
-- OpenAI API integration implemented
-- Live API response validation pending funded API access
-- End-to-end accuracy and latency benchmarking pending
+**Response time:** 0.88 seconds
 
-## Future Improvements
+### PDF Document
 
-- Alternative AI provider integration
-- Local language model support
-- Source citations and page references
-- Multiple-document question answering
-- Response-time optimisation
-- OCR support for scanned documents
+**Question:** What was the difference in mean final assessment scores between the two groups?
 
-## Source Code Availability
+**Answer:** The difference in mean final assessment scores between the two groups was nine percentage points.
 
-This repository serves as a public portfolio demonstration of the application's design, architecture and capabilities.
+**Response time:** 1.21 seconds
 
-The complete implementation is maintained in a separate private repository. Source code may be made available for relevant professional engagements.
+### DOCX Document
+
+**Question:** What was the difference in final mean scores between the two groups?
+
+**Answer:** Based on the excerpts, the difference in final mean scores between the digital flashcards group (86%) and the handwritten notes group (73%) was 13 percentage points.
+
+**Response time:** 3.24 seconds
+
+### Missing Information
+
+**Question:** Which university conducted the study?
+
+**Answer:** The information is not present in the document.
+
+**Response time:** 1.00 seconds
+
+## AI Provider Support
+
+Two separate implementations have been developed:
+
+- **Google Gemini:** Successfully validated through live API testing across PDF, DOCX and TXT documents.
+- **OpenAI:** Implemented separately, with live API validation pending funded API access.
+
+## Current Limitations
+
+- Response times depend on network conditions, API availability and model processing time.
+- Responses under five seconds are not guaranteed.
+- Scanned PDFs requiring optical character recognition (OCR) are not currently supported.
+- Testing has focused on small sample documents.
+- Larger documents and production-scale workloads require further validation.
+- Document excerpts are transmitted to the configured AI provider for processing.
 
 ## Project Status
 
-Functional prototype under development and evaluation.
+Functional prototype with successful live testing using Google Gemini.
+
+This public repository showcases the application's functionality, architecture, screenshots and measured testing results. The application source code is maintained separately in a private repository.
+
+Source code and further technical demonstrations are available upon request.
+
+## Application Screenshots
+
+### TXT Document Question Answering
+![TXT Demo](demo-txt.png)
+
+### PDF Document Question Answering
+![PDF Demo](demo-pdf.png)
+
+### DOCX Document Question Answering
+![DOCX Demo](demo-docx.png)
+
+### Missing Information Handling
+![Missing Information Demo](demo-missing-information.png)
