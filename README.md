@@ -119,6 +119,20 @@ Two separate implementations have been developed:
 - **Google Gemini:** Successfully validated through live API testing across PDF, DOCX and TXT documents.
 - **OpenAI:** Implemented separately, with live API validation pending funded API access.
 
+## Automated Testing
+
+The Gemini implementation also passed all 8 automated tests on December 6, 2026.
+
+| Metric | Result |
+|---|---|
+| Tests passed | 8/8 |
+| Failures | 0 |
+| Execution time | 0.103 seconds |
+
+Tests cover document extraction, chunking, embeddings, similarity retrieval, answer generation and API quota error handling.
+
+Automated tests use mocked API responses, while the live testing results above demonstrate actual Gemini API responses.
+
 ## Current Limitations
 
 - Response times depend on network conditions, API availability and model processing time.
