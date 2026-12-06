@@ -19,7 +19,8 @@ The application combines document processing, semantic search and large language
 
 ## Application Preview
 
-![Application interface](screenshots/application.png)
+<img width="2032" height="1091" alt="Screenshot 2026-12-06 at 15 12 26" src="https://github.com/user-attachments/assets/929a86e6-7060-45dd-b94c-e3886cfc936d" />
+
 
 ## System Architecture
 
